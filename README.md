@@ -126,13 +126,15 @@ If you prefer a graphical app on Debian instead of the terminal, you can use [Lo
 
 1. **Install LocalSend on Debian.** Packages for Linux are listed in the [official repository](https://github.com/localsend/localsend).
 
-2. **Enable link sharing in LocalSend's settings.** In LocalSend on Debian, open **Settings** and turn on the option that accepts **Share via link** requests. Until this is enabled, the iPad's page keeps waiting and nothing appears. The exact wording can vary between LocalSend versions.
+2. **Enable auto-accept for Share via link in LocalSend's settings.** In LocalSend on Debian, open **Settings** (Advanced settings) and turn on **Automatically accept requests in "Share via link" mode**, under **Send**. Until this is enabled, the iPad's page keeps waiting and nothing appears.
+
+   ![LocalSend settings with "Automatically accept requests in Share via link mode" enabled](docs/images/localsend-settings.png)
 
 3. **Select the photos** you want to send in LocalSend, then open **Share via link**. The screen shows a link such as `http://192.168.1.11:53317` (your IP and port will differ).
 
-4. **Open the link in Safari on the iPad**, in a **normal tab** (not Private). The iPad page will say "waiting for response" until you accept on the PC.
+4. **Open the link in Safari on the iPad**, in a **normal tab** (not Private). The iPad page will say "waiting for response" until the PC accepts the request.
 
-5. **Accept the request on Debian.** The iPad appears under **Requests** as `Safari (iOS)`. Accept it. You can also tick **Automatically accept requests** if you trust your network.
+5. **Check the request on Debian.** The iPad appears under **Requests** as `Safari (iOS)` with the status **Accepted**. With the setting from step 2 turned on, it is accepted automatically. If you see a pending request instead, accept it.
 
 6. **Save the photo.** The file list appears in Safari. Tap the file to open it, **long-press the image** and choose **Save Image**. Check the Photos app.
 
@@ -143,12 +145,12 @@ If you prefer a graphical app on Debian instead of the terminal, you can use [Lo
 | Option | What it does | Recommendation |
 |---|---|---|
 | Encryption | Uses HTTPS | Leave **off**. Browsers reject LocalSend's self-signed certificate, and old Safari will not load the page. |
-| Automatically accept requests | Accepts any device that opens the link | Leave **off** unless you are on a network you trust. |
+| Automatically accept requests | Accepts any device that opens the link (also in Settings, step 2) | Needed for this setup. Use it only on a network you trust. |
 | Require PIN | Asks for a PIN in the browser | Optional extra protection. |
 
 ### If the iPad stays on "waiting for response"
 
-- Make sure you enabled the **Share via link** option in Settings (step 2).
+- Make sure you enabled **Automatically accept requests in "Share via link" mode** in Settings (step 2).
 - Make sure Safari is **not in Private mode**. Old Safari can fail when a page stores session data in a private tab.
 - Make sure you selected at least one file before opening Share via link.
 - Reload the page on the iPad and accept the new request on Debian.
