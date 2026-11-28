@@ -148,6 +148,14 @@ If you prefer a graphical app on Debian instead of the terminal, you can use [Lo
 | Automatically accept requests | Accepts any device that opens the link (also in Settings, step 2) | Needed for this setup. Use it only on a network you trust. |
 | Require PIN | Asks for a PIN in the browser | Optional extra protection. |
 
+### About the "Multicast address" setting
+
+In LocalSend's **Settings → Network** you will see a **Multicast address** (default `224.0.0.167`). LocalSend uses it to **discover other LocalSend apps on your local network**: each app announces itself on that address, and the others hear it and list the device.
+
+- It is the **default value**, the same for every LocalSend user. It is not a private address of your PC or network, so it is safe to leave as is (and safe to show in screenshots).
+- **Share via link does not use it.** Safari on the iPad connects directly to the `http://IP:port` link, so this setting does not affect this guide.
+- It never leaves your local network. Some routers and guest Wi-Fi networks block multicast, which is why LocalSend sometimes cannot find devices.
+
 ### If the iPad stays on "waiting for response"
 
 - Make sure you enabled **Automatically accept requests in "Share via link" mode** in Settings (step 2).
