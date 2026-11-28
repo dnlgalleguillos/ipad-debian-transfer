@@ -15,10 +15,11 @@ Guía y script para enviar fotos desde un PC con **Debian 13 + GNOME** a un **iP
 3. [Por qué no se puede pegar una foto directamente](#por-qué-no-se-puede-pegar-una-foto-directamente)
 4. [Solución: servidor HTTP local + Safari](#solución-servidor-http-local--safari)
 5. [Uso del script](#uso-del-script)
-6. [Sentido contrario: iPad a Debian](#sentido-contrario-ipad-a-debian)
-7. [Solución de problemas](#solución-de-problemas)
-8. [Seguridad](#seguridad)
-9. [Alternativas](#alternativas)
+6. [Método alternativo: LocalSend con Share via link](#método-alternativo-localsend-con-share-via-link)
+7. [Sentido contrario: iPad a Debian](#sentido-contrario-ipad-a-debian)
+8. [Solución de problemas](#solución-de-problemas)
+9. [Seguridad](#seguridad)
+10. [Alternativas](#alternativas)
 
 ---
 
@@ -115,6 +116,46 @@ chmod +x enviar.sh
 ./enviar.sh ~/Pictures/Enviar 9000 # otra carpeta y otro puerto
 ```
 
+## Método alternativo: LocalSend con Share via link
+
+Si prefieres una aplicación gráfica en Debian en vez de la terminal, puedes usar [LocalSend](https://localsend.org/).
+
+> **Importante:** la app de LocalSend **no se puede instalar en este iPad**. La App Store exige iOS 12 o superior, y este iPad llega solo hasta iOS 10.3.3. Lo que sí funciona es la función **Share via link** (compartir por enlace): LocalSend en Debian levanta un pequeño servidor web y Safari en el iPad descarga los archivos desde ahí. LocalSend solo necesita estar instalado en el PC.
+
+### Paso a paso
+
+1. **Instala LocalSend en Debian.** Los paquetes para Linux están en el [repositorio oficial](https://github.com/localsend/localsend).
+
+2. **Activa el uso compartido por enlace en los ajustes de LocalSend.** En LocalSend de Debian abre **Settings** y activa la opción que acepta solicitudes de **Share via link**. Mientras no esté activada, la página del iPad se queda esperando y no aparece nada. El texto exacto puede variar según la versión de LocalSend.
+
+3. **Selecciona las fotos** que quieres enviar en LocalSend y abre **Share via link**. La pantalla muestra un enlace como `http://192.168.1.11:53317` (tu IP y puerto serán distintos).
+
+4. **Abre el enlace en Safari del iPad**, en una **pestaña normal** (no Privada). La página del iPad dirá "waiting for response" hasta que aceptes en el PC.
+
+5. **Acepta la solicitud en Debian.** El iPad aparece en **Requests** como `Safari (iOS)`. Acéptalo. También puedes marcar **Automatically accept requests** si confías en tu red.
+
+6. **Guarda la foto.** En Safari aparece la lista de archivos. Toca el archivo para abrirlo, **mantén presionada la imagen** y elige **Guardar imagen**. Revisa la app Fotos.
+
+7. **Deja de compartir.** Sal de la pantalla Share via link (o cierra LocalSend) al terminar.
+
+### Opciones de la pantalla Share via link
+
+| Opción | Qué hace | Recomendación |
+|---|---|---|
+| Encryption | Usa HTTPS | Déjala **desactivada**. Los navegadores rechazan el certificado autofirmado de LocalSend y Safari antiguo no cargará la página. |
+| Automatically accept requests | Acepta cualquier dispositivo que abra el enlace | Déjala **desactivada**, salvo que estés en una red de confianza. |
+| Require PIN | Pide un PIN en el navegador | Protección extra opcional. |
+
+### Si el iPad se queda en "waiting for response"
+
+- Verifica que activaste la opción de **Share via link** en Settings (paso 2).
+- Verifica que Safari **no esté en modo Privado**. Safari antiguo puede fallar cuando una página guarda datos de sesión en una pestaña privada.
+- Verifica que seleccionaste al menos un archivo antes de abrir Share via link.
+- Recarga la página en el iPad y acepta la nueva solicitud en Debian.
+- Comprueba que ambos equipos estén en la misma red y que el firewall del PC permita el puerto del enlace.
+
+Si sigue fallando, usa [`enviar.sh`](enviar.sh) (arriba), que no requiere aceptar solicitudes.
+
 ## Sentido contrario: iPad a Debian
 
 Esta dirección **sí funciona** de forma nativa:
@@ -150,6 +191,7 @@ Esta dirección **sí funciona** de forma nativa:
 
 - **Correo electrónico:** envíate las fotos y guárdalas desde Mail en el iPad.
 - **VLC para iOS:** permite arrastrar archivos a su carpeta en "Documents on iPad", útil para video, pero no deja las fotos en el carrete.
+- **LocalSend (app):** no se puede instalar en este iPad (requiere iOS 12+), pero su función [Share via link](#método-alternativo-localsend-con-share-via-link) funciona desde Safari.
 - **AirDrop:** no es práctico entre Linux e iOS 10.
 
 ## Licencia
